@@ -102,6 +102,7 @@ final class Folder_Date_Correction_REST_Test extends WP_UnitTestCase {
 				)
 			)
 		);
+
 		$expected = array(
 			'mode'           => 'shift',
 			'offset_seconds' => 50 * YEAR_IN_SECONDS,
