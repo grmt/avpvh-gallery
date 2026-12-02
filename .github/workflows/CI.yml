@@ -303,7 +303,7 @@ jobs:
   quality:
     name: "Quality"
     needs: unit
-    uses: grmt/wp-plugin-ci/.github/workflows/quality.yml@feature/caller-coverage
+    uses: grmt/wp-plugin-ci/.github/workflows/quality.yml@main
     permissions:
       contents: read
       id-token: write
