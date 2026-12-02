@@ -19,7 +19,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 	.avpvh-emoji-picker button {
 		transition: none;
 	}
@@ -226,7 +225,6 @@
 
 /* Responsive adjustments */
 @media (width <= 768px) {
-
 	.avpvh-member-selector-overlay {
 		min-width: 150px;
 		font-size: 12px;

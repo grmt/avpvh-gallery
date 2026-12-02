@@ -20,7 +20,6 @@ html.pswp-is-open body {
 
 /* Enable wide/full-width expansion on HD desktop/laptop screens */
 @media (width >= 1200px) {
-
 	.avpvh-gallery-container.alignwide {
 		margin-left: calc(50% - 45vw);
 		margin-right: calc(50% - 45vw);
@@ -92,7 +91,6 @@ html.pswp-is-open body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 	.avpvh-breadcrumb-up img,
 	.avpvh-breadcrumb-sibling img {
 		transition: none;
@@ -121,7 +119,6 @@ html.pswp-is-open body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-
 	.avpvh-breadcrumb-sibling {
 		display: flex; /* stylelint-disable-line plugin/no-unsupported-browser-features */
 	}
@@ -448,7 +445,7 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 
 .avpvh-loading > :first-child {
 	animation: avpvh-neutral-loader 0.9s linear infinite; /* stylelint-disable-line plugin/no-unsupported-browser-features */
-	background: url(../images/loading.svg) center / contain no-repeat;
+	background: url("../images/loading.svg") center / contain no-repeat;
 	bottom: 12px;
 	height: 44px;
 	left: 17px;
@@ -458,7 +455,7 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 
 .avpvh-gallery-branded .avpvh-loading > :first-child {
 	animation: none;
-	background-image: url(../images/kruiwagen.svg);
+	background-image: url("../images/kruiwagen.svg");
 	bottom: 0;
 	height: 68px;
 	left: -2px;
@@ -506,7 +503,6 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 }
 
 @keyframes avpvh-sand-fall {
-
 	0% {
 		opacity: 0; /* stylelint-disable-line plugin/no-unsupported-browser-features */
 		transform: translateY(-4px); /* stylelint-disable-line plugin/no-unsupported-browser-features */
@@ -523,7 +519,6 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 }
 
 @keyframes avpvh-sand-pile {
-
 	0%,
 	20% {
 		transform: scaleY(0.55); /* stylelint-disable-line plugin/no-unsupported-browser-features */
@@ -536,14 +531,12 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 }
 
 @keyframes avpvh-neutral-loader {
-
 	to {
 		transform: rotate(360deg); /* stylelint-disable-line plugin/no-unsupported-browser-features */
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 	.avpvh-gallery-branded .avpvh-loading::before,
 	.avpvh-gallery-branded .avpvh-loading::after {
 		animation: none;
@@ -750,7 +743,6 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 }
 
 .pswp--ui-idle .pswp__button--arrow {
-
 	/* Fade the arrows out when idle, but keep them clickable so a click always
 	   navigates (and revives them via the idle-reset) instead of passing through
 	   to the image. */
@@ -760,7 +752,6 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 /* Show arrows on hover — pointer/mouse devices only (touch triggers
    :hover on tap, causing unwanted flashes on mobile). */
 @media (hover: hover) {
-
 	.pswp:hover:not(.pswp--ui-idle) .pswp__button--arrow {
 		opacity: 0.65 !important; /* stylelint-disable-line plugin/no-unsupported-browser-features */
 	}
@@ -796,7 +787,6 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
 
 /* Force arrows to be properly sized and centered on mobile touch devices */
 @media (width <= 768px) {
-
 	.pswp__button--arrow {
 		height: 60px !important;
 		margin-top: -30px !important;
@@ -1062,7 +1052,6 @@ a[data-avpvh-thumb-rotation="270"][data-avpvh-thumb-vflip="1"] .avpvh-grid-img {
    into the space above it (Shortcode.ts syncPhotoInset), so tagging doesn't
    hide the photo. A fixed height keeps the photo still while sections open. */
 @media (orientation: portrait) and (width <= 768px) {
-
 	.avpvh-pswp-tags-panel {
 		border-radius: 12px 12px 0 0;
 		bottom: 0;

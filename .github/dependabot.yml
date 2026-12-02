@@ -19,15 +19,13 @@ updates:
   directory: "/"
   groups:
     # stylelint and its configs only work in step (a major of one needs the
-    # others), so all their updates, majors too, come as one PR. It turns
-    # green once every config, @wordpress/stylelint-config included,
-    # accepts the new stylelint. Listed first: a package goes to the first
-    # group it matches.
+    # others), so all their updates, majors too, come as one PR. Listed
+    # first: a package goes to the first group it matches.
     stylelint:
       patterns:
         - "stylelint"
         - "stylelint-*"
-        - "@wordpress/stylelint-config"
+        - "@stylistic/stylelint-*"
       update-types: [major, minor, patch]
     npm:
       update-types: [minor, patch]
