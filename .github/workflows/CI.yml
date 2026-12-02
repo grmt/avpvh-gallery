@@ -258,6 +258,28 @@ jobs:
           use_oidc: true
           fail_ci_if_error: false
 
+      # The same coverage for SonarQube Cloud (the quality job's
+      # caller-coverage), with the sources' paths: the tests run the plugin
+      # from dist/, which is src/php/ one to one. Fails when no path matched.
+      - name: "Coverage for SonarQube Cloud"
+        if: matrix.versions.php == '8.4'
+        run: |
+          sed "s#name=\"${GITHUB_WORKSPACE}/dist/#name=\"src/php/#g" clover.xml > coverage-wordpress.xml
+          files=$(grep -c 'name="src/php/' coverage-wordpress.xml || true)
+          if [ "$files" -eq 0 ]; then
+            echo "::error::No dist/ paths in clover.xml to map to src/php/."
+            exit 1
+          fi
+          echo "Coverage for ${files} files in src/php/"
+
+      - name: "Keep coverage for SonarQube Cloud"
+        if: matrix.versions.php == '8.4'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-wordpress
+          path: coverage-wordpress.xml
+          retention-days: 1
+
   # Shared with the other own plugins: dependencies on the PHP floor, syntax on
   # 8.4 and 8.5, PHPCompatibility and the WordPress.org Plugin Check.
   plugin-checks:
@@ -275,13 +297,17 @@ jobs:
   # SonarQube Cloud through the shared workflow (instead of Automatic Analysis,
   # which must be off for this project). PHPUnit stays in the "unit" job above:
   # the tests need the WordPress test suite and the built dist/, which the
-  # shared PHPUnit job doesn't set up.
+  # shared PHPUnit job doesn't set up. Its coverage goes along
+  # (caller-coverage); .sonarcloud.properties keeps the untested TypeScript
+  # out of the coverage figure.
   quality:
     name: "Quality"
-    uses: grmt/wp-plugin-ci/.github/workflows/quality.yml@main
+    needs: unit
+    uses: grmt/wp-plugin-ci/.github/workflows/quality.yml@feature/caller-coverage
     permissions:
       contents: read
       id-token: write
     secrets: inherit
     with:
       phpunit: false
+      caller-coverage: true
