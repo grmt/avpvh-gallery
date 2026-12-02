@@ -13,6 +13,11 @@ class WP_UnitTestCase_Base extends TestCase {
 	 * @return void
 	 */
 	public function set_up() {}
+
+	/**
+	 * @return void
+	 */
+	public function tear_down() {}
 }
 
 class WPDieException extends Exception {}

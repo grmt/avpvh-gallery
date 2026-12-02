@@ -24,3 +24,5 @@ abstract class WP_Ajax_UnitTestCase extends WP_UnitTestCase {
 }
 
 class WPAjaxDieContinueException extends Exception {}
+
+class WPAjaxDieStopException extends Exception {}

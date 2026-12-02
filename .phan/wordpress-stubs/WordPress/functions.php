@@ -599,6 +599,14 @@ function shortcode_exists( $tag ) {
 }
 
 /**
+ * @param array<string, mixed>|object $userdata
+ *
+ * @return int|\WP_Error
+ */
+function wp_insert_user( $userdata ) {
+}
+
+/**
  * @param string $target
  * @return bool
  */
