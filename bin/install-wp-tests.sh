@@ -65,7 +65,8 @@ install_wp() {
 	if [[ $WP_VERSION == 'nightly' || $WP_VERSION == 'trunk' ]]; then
 		mkdir -p $TMPDIR/wordpress-trunk
 		rm -rf $TMPDIR/wordpress-trunk/*
-		svn export --quiet https://core.svn.wordpress.org/trunk $TMPDIR/wordpress-trunk/wordpress
+		download https://wordpress.org/nightly-builds/wordpress-latest.zip $TMPDIR/wordpress-nightly.zip
+		unzip -q $TMPDIR/wordpress-nightly.zip -d $TMPDIR/wordpress-trunk
 		mv $TMPDIR/wordpress-trunk/wordpress/* $WP_CORE_DIR
 	else
 		if [[ $WP_VERSION == 'latest' ]]; then
@@ -104,17 +105,26 @@ install_test_suite() {
 		local ioption='-i'
 	fi
 
-	# set up testing suite if it doesn't yet exist
+	# The git ref in WordPress/wordpress-develop on GitHub: tags/7.1.4 -> 7.1.4,
+	# branches/7.1 -> 7.1, trunk -> trunk. No SVN needed.
+	local ref=${WP_TESTS_TAG#tags/}
+	ref=${ref#branches/}
+
+	# set up testing suite if it doesn't yet exist: only tests/phpunit/includes
+	# and data, from a shallow sparse clone.
 	if [[ ! -d $WP_TESTS_DIR ]]; then
-		# set up testing suite
+		local develop="$TMPDIR/wordpress-develop"
+		rm -rf "$develop"
+		git -c advice.detachedHead=false clone -q --depth 1 --branch "$ref" --filter=blob:none --sparse \
+			https://github.com/WordPress/wordpress-develop.git "$develop"
+		git -C "$develop" sparse-checkout set tests/phpunit/includes tests/phpunit/data
 		mkdir -p $WP_TESTS_DIR
 		rm -rf $WP_TESTS_DIR/{includes,data}
-		svn export --quiet --ignore-externals https://develop.svn.wordpress.org/${WP_TESTS_TAG}/tests/phpunit/includes/ $WP_TESTS_DIR/includes
-		svn export --quiet --ignore-externals https://develop.svn.wordpress.org/${WP_TESTS_TAG}/tests/phpunit/data/ $WP_TESTS_DIR/data
+		cp -r "$develop/tests/phpunit/includes" "$develop/tests/phpunit/data" $WP_TESTS_DIR/
 	fi
 
 	if [[ ! -f wp-tests-config.php ]]; then
-		download https://develop.svn.wordpress.org/${WP_TESTS_TAG}/wp-tests-config-sample.php "$WP_TESTS_DIR"/wp-tests-config.php
+		download "https://raw.githubusercontent.com/WordPress/wordpress-develop/${ref}/wp-tests-config-sample.php" "$WP_TESTS_DIR"/wp-tests-config.php
 		# remove all forward slashes in the end
 		WP_CORE_DIR=$(echo $WP_CORE_DIR | sed "s:/\+$::")
 		sed $ioption "s:dirname( __FILE__ ) . '/src/':'$WP_CORE_DIR/':" "$WP_TESTS_DIR"/wp-tests-config.php
