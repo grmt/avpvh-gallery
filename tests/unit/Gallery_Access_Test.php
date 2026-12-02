@@ -21,6 +21,7 @@ final class Gallery_Access_Test extends WP_Ajax_UnitTestCase {
 	public function tear_down() {
 		unset( $_REQUEST['action'] );
 		wp_set_current_user( 0 );
+
 		parent::tear_down();
 	}
 

@@ -160,10 +160,12 @@ final class Folder_Date_Correction_REST_Test extends WP_UnitTestCase {
 	private function assert_error( $code, $response ) {
 		$this->assertInstanceOf( WP_Error::class, $response );
 
-		if ( $response instanceof WP_Error ) {
-			$this->assertSame( $code, $response->get_error_code() );
-			$this->assertSame( array( 'status' => 400 ), $response->get_error_data() );
+		if ( ! $response instanceof WP_Error ) {
+			return;
 		}
+
+		$this->assertSame( $code, $response->get_error_code() );
+		$this->assertSame( array( 'status' => 400 ), $response->get_error_data() );
 	}
 
 	/**

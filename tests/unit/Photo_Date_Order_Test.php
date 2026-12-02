@@ -86,7 +86,9 @@ final class Photo_Date_Order_Test extends WP_UnitTestCase {
 	public function test_sort() {
 		$this->assertSame(
 			array( 'photo-named', 'photo-taken', 'photo-exif', 'photo-undated', 'photo-yearless' ),
-			Photo_Date_Order::sort( array( 'photo-yearless', 'photo-undated', 'photo-exif', 'photo-taken', 'photo-named' ) )
+			Photo_Date_Order::sort(
+				array( 'photo-yearless', 'photo-undated', 'photo-exif', 'photo-taken', 'photo-named' )
+			)
 		);
 	}
 

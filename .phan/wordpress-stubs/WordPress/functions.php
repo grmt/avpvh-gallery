@@ -599,6 +599,12 @@ function shortcode_exists( $tag ) {
 }
 
 /**
+ * @return bool
+ */
+function wp_doing_ajax() {
+}
+
+/**
  * @param array<string, mixed>|object $userdata
  *
  * @return int|\WP_Error
