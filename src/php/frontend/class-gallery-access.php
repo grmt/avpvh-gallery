@@ -80,7 +80,7 @@ final class Gallery_Access {
 	 * @return void
 	 */
 	public static function gate_ajax() {
-		if ( ! defined( 'DOING_AJAX' ) || true !== constant( 'DOING_AJAX' ) ) {
+		if ( ! wp_doing_ajax() ) {
 			return;
 		}
 
