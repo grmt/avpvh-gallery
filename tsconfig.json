@@ -6,7 +6,7 @@
     "module": "es6",
     "moduleResolution": "bundler",
     "skipLibCheck": true,
-    "types": ["imagesloaded", "jquery", "node", "react", "wordpress__block-editor"],
+    "types": ["imagesloaded", "jquery", "node", "react"],
 
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
