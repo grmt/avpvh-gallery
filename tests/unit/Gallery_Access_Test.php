@@ -69,8 +69,10 @@ final class Gallery_Access_Test extends WP_Ajax_UnitTestCase {
 
 		$this->assertSame( true, $this->gate_ended() );
 
-		$response = json_decode( $this->_last_response, true );
-		$this->assertSame( Gallery_Access::refusal_message(), $response['error'] ?? null );
+		$this->assertJsonStringEqualsJsonString(
+			(string) wp_json_encode( array( 'error' => Gallery_Access::refusal_message() ) ),
+			$this->_last_response
+		);
 	}
 
 	/**
