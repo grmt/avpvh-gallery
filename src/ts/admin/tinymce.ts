@@ -67,42 +67,36 @@ function tableClick(this: HTMLElement): void {
 }
 
 function success(data: Array<string>): void {
-	let html = '';
+	const $list = $('#avpvh-tinymce-list').empty();
 	$('#avpvh-tinymce-insert').removeAttr('disabled');
 	if (0 < path.length) {
-		html +=
-			'<tr>' +
-			'<td class="row-title">' +
-			'<label>' +
-			'..' +
-			'</label>' +
-			'</td>' +
-			'</tr>';
+		$list.append(
+			$('<tr>').append(
+				$('<td class="row-title">').append($('<label>').text('..'))
+			)
+		);
 	}
 	for (let i = 0; i < data.length; i++) {
-		html += '<tr class="';
-		if (
+		const isAlternate =
 			(0 === path.length && 1 === i % 2) ||
-			(0 < path.length && 0 === i % 2)
-		) {
-			html += 'alternate';
-		}
-		html +=
-			'">' +
-			'<td class="row-title">' +
-			'<label>' +
-			data[i] +
-			'</label>' +
-			'</td>' +
-			'</tr>';
+			(0 < path.length && 0 === i % 2);
+		$list.append(
+			$('<tr>', { class: isAlternate ? 'alternate' : '' }).append(
+				$('<td class="row-title">').append(
+					$('<label>').text(data[i] ?? '')
+				)
+			)
+		);
 	}
-	$('#avpvh-tinymce-list').html(html);
 
-	html = '<a>' + avpvhTinymceLocalize.root_name + '</a>';
+	const $path = $('.avpvh-tinymce-path').empty();
+	$path.append($('<a>').text(avpvhTinymceLocalize.root_name));
 	for (const segment of path) {
-		html += ' > <a data-name="' + segment + '">' + segment + '</a>';
+		$path.append(
+			document.createTextNode(' > '),
+			$('<a>').attr('data-name', segment).text(segment)
+		);
 	}
-	$('.avpvh-tinymce-path').html(html);
 	$('.avpvh-tinymce-path a').on('click', pathClick);
 	$('#avpvh-tinymce-list label').on('click', tableClick);
 }
