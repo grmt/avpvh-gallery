@@ -81,6 +81,7 @@ export class Shortcode {
 		string,
 		Promise<string | null>
 	>();
+	private static nextFilterUid = 0;
 
 	private readonly container: JQuery;
 	private readonly hash: string;
@@ -3272,7 +3273,7 @@ export class Shortcode {
 				// elements, so a shared filter ID would leave the next button
 				// rendering the unfiltered black SVG. Unique IDs make each button
 				// self-contained.
-				const uid = Math.random().toString(36).substring(2, 9);
+				const uid = String(++Shortcode.nextFilterUid);
 				const arrowConfig: Array<[string, string, string, string]> = [
 					[
 						'.pswp__button--arrow--prev',
@@ -6244,9 +6245,9 @@ export class Shortcode {
 			siblingIcon('prev') +
 			'</a>' +
 			'<a class="avpvh-breadcrumb-up" data-avpvh-path="' +
-			parentPath +
+			escapeHtml(parentPath) +
 			'" href="' +
-			this.pathQueryParameter.add(parentPath) +
+			escapeHtml(this.pathQueryParameter.add(parentPath)) +
 			'">' +
 			upIcon +
 			'</a>';
@@ -6256,9 +6257,9 @@ export class Shortcode {
 			html +=
 				' > ' +
 				'<a data-avpvh-path="' +
-				field +
+				escapeHtml(field) +
 				'" href="' +
-				this.pathQueryParameter.add(field) +
+				escapeHtml(this.pathQueryParameter.add(field)) +
 				'">' +
 				escapeHtml(crumb.name) +
 				'</a>';
@@ -6301,9 +6302,9 @@ export class Shortcode {
 			'<a class="avpvh-grid-a avpvh-grid-square' +
 			(hasThumb ? '' : ' avpvh-grid-no-thumb') +
 			'" data-avpvh-path="' +
-			newPath +
+			escapeHtml(newPath) +
 			'" href="' +
-			this.pathQueryParameter.add(newPath) +
+			escapeHtml(this.pathQueryParameter.add(newPath)) +
 			'"';
 		if (hasThumb) {
 			// The cover is its own layer under the name bar, so it can be
