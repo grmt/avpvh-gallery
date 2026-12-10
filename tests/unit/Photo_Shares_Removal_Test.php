@@ -25,9 +25,8 @@ final class Photo_Shares_Removal_Test extends WP_UnitTestCase {
 		$_POST    = array();
 		$page     = self::page();
 		$this->assertSame( 200, $page['status'] );
-		// WordPress 7.2 reorders the attributes, so check the form and its method separately.
-		$this->assertStringContainsString( '<form ', $page['message'] );
-		$this->assertStringContainsString( ' method="post"', $page['message'] );
+		// Attribute order is not fixed: WordPress may normalise the markup.
+		$this->assertSame( 1, preg_match( '/<form\b[^>]*\bmethod="post"/', $page['message'] ) );
 		$this->assertStringContainsString( '&lt;b&gt;Fixture&lt;/b&gt;', $page['message'] );
 		$this->assertSame( 'pending', self::record( $share_id )->status );
 

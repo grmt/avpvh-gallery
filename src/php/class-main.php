@@ -161,10 +161,16 @@ final class Main implements Gallery_Component {
 	 * @return void
 	 */
 	public static function activate() {
-		if ( ! isset( $GLOBALS['wp_version'] ) || version_compare( $GLOBALS['wp_version'], '7.1', '<' ) ) {
+		if ( ! isset( $GLOBALS['wp_version'] ) || version_compare( $GLOBALS['wp_version'], '7.2', '<' ) ) {
 			deactivate_plugins( plugin_basename( __FILE__ ) );
 			wp_die(
-				esc_html__( 'Google Drive gallery requires at least WordPress 7.1', 'avpvh-gallery' )
+				esc_html(
+					sprintf(
+						/* translators: %s: Minimum WordPress version */
+						__( 'Google Drive gallery requires at least WordPress %s', 'avpvh-gallery' ),
+						'7.2'
+					)
+				)
 			);
 		}
 
