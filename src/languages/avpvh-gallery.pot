@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: avpvh-gallery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 12:13+0100\n"
+"POT-Creation-Date: 2026-12-10 08:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -303,8 +303,10 @@ msgstr ""
 msgid "Laden…"
 msgstr ""
 
+#. translators: %s: Minimum WordPress version
 #: src/php/class-main.php
-msgid "Google Drive gallery requires at least WordPress 7.1"
+#, php-format
+msgid "Google Drive gallery requires at least WordPress %s"
 msgstr ""
 
 #: src/php/class-main.php
