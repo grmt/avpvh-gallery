@@ -1,9 +1,9 @@
 === AV-PvH Gallery ===
 Contributors: grmt
 Tags: google drive, gallery, google drive gallery, image gallery, video gallery
-Requires at least: 7.1
-Tested up to: 7.1
-Stable tag: 2.13.14.154
+Requires at least: 7.2
+Tested up to: 7.2
+Stable tag: 2.13.14.155
 Requires PHP: 8.4
 License: MIT
 License URI: https://github.com/grmt/avpvh-gallery/blob/master/LICENSE
