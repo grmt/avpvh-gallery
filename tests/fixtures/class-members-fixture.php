@@ -25,14 +25,11 @@ final class Members_Fixture {
 	}
 
 	/**
-	 * Returns the test's members list.
+	 * Returns the test's members list; the caller's query args are ignored.
 	 *
-	 * @param array<string, mixed> $args Query args (ignored).
 	 * @return array<int, stdClass>
 	 */
-	public static function get_members( $args = array() ) {
-		unset( $args );
-
+	public static function get_members() {
 		return get_option( 'fixture_members', array() );
 	}
 
