@@ -25,6 +25,18 @@ final class Members_Fixture {
 	}
 
 	/**
+	 * Returns the test's members list.
+	 *
+	 * @param array<string, mixed> $args Query args (ignored).
+	 * @return array<int, stdClass>
+	 */
+	public static function get_members( $args = array() ) {
+		unset( $args );
+
+		return get_option( 'fixture_members', array() );
+	}
+
+	/**
 	 * Returns the supplied household, including malformed entries to exercise filtering.
 	 *
 	 * @param int $member_id Club member ID.
