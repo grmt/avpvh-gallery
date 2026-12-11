@@ -32,6 +32,8 @@ final class Star_Voter_Filter_Test extends WP_UnitTestCase {
 			)
 		);
 		global $wpdb;
+		$parents = array();
+		$dates   = array();
 
 		foreach (
 			array(
@@ -43,6 +45,8 @@ final class Star_Voter_Filter_Test extends WP_UnitTestCase {
 				array( 'star-old-circle', 1, 3, 'legacy' ),
 			) as list( $image_id, $owner, $level, $circle )
 		) {
+			$parents[ $image_id ] = '';
+			$dates[ $image_id ]   = array();
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- synthetic star fixtures.
 			$wpdb->insert(
 				$wpdb->prefix . 'agallery_photo_marks',
@@ -55,6 +59,9 @@ final class Star_Voter_Filter_Test extends WP_UnitTestCase {
 				)
 			);
 		}
+
+		set_transient( 'avpvh_filter_parents', $parents, DAY_IN_SECONDS );
+		set_transient( 'avpvh_photo_date_records', $dates, DAY_IN_SECONDS );
 	}
 
 	/**
