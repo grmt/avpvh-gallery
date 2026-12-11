@@ -2072,10 +2072,22 @@ export class Shortcode {
 					// photo is needed — the tag is just "this person is in it".
 					// Which persons the list offers (see PhotoTagger.getTagContext()):
 					// the dig's participants, the members in the photo's year,
-					// the archaeologists, or everyone. Persons born after the
-					// photo's year are never offered.
+					// the archaeologists, everyone but visitors, or everyone.
+					// Persons born after the photo's year are never offered.
 					type PersonScope =
-						'all' | 'archaeologists' | 'members' | 'participants';
+						| 'all'
+						| 'archaeologists'
+						| 'members'
+						| 'noVisitors'
+						| 'participants';
+					// Read when needed: the persons list loads asynchronously.
+					const visitorIds = (): Set<number> =>
+						new Set(
+							this.photoTagger
+								.getMembersForDropdown()
+								.filter((member) => member.status === 'visitor')
+								.map((member) => member.id)
+						);
 					let contextFolderId: string | null = null;
 					let tagContext: TagContext | null = null;
 					let personScope: PersonScope = 'all';
@@ -2087,6 +2099,7 @@ export class Shortcode {
 							return this.photoTagger.getMembersForDropdown();
 						}
 						const context = tagContext;
+						const visitors = visitorIds();
 						const everyone = Shortcode.mergeMembers(
 							context.participants,
 							this.photoTagger.getMembersForDropdown()
@@ -2104,7 +2117,9 @@ export class Shortcode {
 											(scope === 'archaeologists' &&
 												context.archaeologists.has(
 													person.id
-												))
+												)) ||
+											(scope === 'noVisitors' &&
+												!visitors.has(person.id))
 									);
 						return pool.filter(
 							(person) => !context.bornAfter.has(person.id)
@@ -2122,17 +2137,22 @@ export class Shortcode {
 									: 'Leden',
 							],
 							['archaeologists', 'Archeologen'],
+							['noVisitors', 'Zonder bezoekers'],
 							['all', 'Iedereen'],
 						];
 						scopes.forEach(([scope, label]) => {
 							const count = scopePool(scope).length;
-							if (scope !== 'all' && count === 0) {
+							if (
+								scope !== 'all' &&
+								scope !== 'noVisitors' &&
+								count === 0
+							) {
 								return;
 							}
 							const button = document.createElement('button');
 							button.type = 'button';
 							button.textContent =
-								scope === 'all'
+								scope === 'all' || scope === 'noVisitors'
 									? label
 									: `${label} (${String(count)})`;
 							button.dataset['scope'] = scope;
@@ -2266,8 +2286,14 @@ export class Shortcode {
 								addHeading('Suggesties');
 							}
 						}
+						const visitors = visitorIds();
 						matches.forEach((person) => {
-							addPick(person, person.name);
+							addPick(
+								person,
+								visitors.has(person.id)
+									? `${person.name} (bezoeker)`
+									: person.name
+							);
 						});
 						// Not everyone in a photo is in the persons list: offer
 						// the typed name itself unless it's already an exact hit.

@@ -55,7 +55,8 @@ final class Members_API implements Gallery_Component {
 	}
 
 	/**
-	 * Get members for tagging (active and inactive)
+	 * Get members for tagging: members, ex-members and visitors (camp
+	 * participants and archaeologists who are not members are in photos too)
 	 *
 	 * @return WP_REST_Response
 	 */
@@ -76,14 +77,6 @@ final class Members_API implements Gallery_Component {
 				)
 			);
 
-			// Members and ex-members; visitors are not in the photos.
-			$taggable = array_filter(
-				$members,
-				static function ( $member ) {
-					return 'visitor' !== $member->status;
-				}
-			);
-
 			$result = array_values(
 				array_map(
 					static function ( $member ) {
@@ -93,7 +86,7 @@ final class Members_API implements Gallery_Component {
 							'status' => $member->status,
 						);
 					},
-					$taggable
+					$members
 				)
 			);
 
