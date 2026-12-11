@@ -6,8 +6,10 @@
  */
 
 use Avpvh\Frontend\Filter_Memory;
+use Avpvh\Frontend\Options_Proxy;
 use Avpvh\Frontend\Photo_Filter;
 use Avpvh\Frontend\Photo_Filter_Options;
+use Avpvh\Frontend\Shortcode;
 use Avpvh\Photo_Corrections_DB;
 use Avpvh\Photo_Tags_DB;
 
@@ -161,6 +163,25 @@ final class Star_Voter_Filter_Test extends WP_UnitTestCase {
 					)
 				)
 			);
+		}
+	}
+
+	/**
+	 * The browser gets the voter picker only while the user is authorized.
+	 *
+	 * @return void
+	 */
+	public function test_frontend_voter_permission_tracks_current_user() {
+		$method = new ReflectionMethod( Shortcode::class, 'build_localize_data' );
+		$config = $method->invoke( null, new Options_Proxy(), false, 'navigation.svg' );
+		$this->assertSame( 'true', $config['can_filter_voters'] );
+
+		wp_set_current_user( 1 )->set_role( 'subscriber' );
+
+		foreach ( array( 1, 0 ) as $user_id ) {
+			wp_set_current_user( $user_id );
+			$config = $method->invoke( null, new Options_Proxy(), false, 'navigation.svg' );
+			$this->assertSame( 'false', $config['can_filter_voters'] );
 		}
 	}
 
