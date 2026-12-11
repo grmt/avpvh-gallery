@@ -4,7 +4,8 @@
 // at least one of these) or "Niet" (it must not match). Logged-in users
 // only; likes only of people whose likes the viewer may see.
 
-export type FilterKind = 'liked_by' | 'marked' | 'person' | 'place' | 'tag';
+export type FilterKind =
+	'liked_by' | 'marked_by' | 'marked' | 'person' | 'place' | 'tag';
 export type FilterOperator = 'and' | 'not' | 'or';
 
 export interface FilterCondition {
@@ -75,6 +76,7 @@ const KINDS: Array<[FilterKind, string]> = [
 	['liked_by', 'Geliket door'],
 	['place', 'Locatie'],
 	['marked', 'Gemarkeerd'],
+	['marked_by', 'Sterren van'],
 ];
 
 const OPERATORS: Array<[FilterOperator, string, string]> = [
@@ -94,6 +96,7 @@ async function fetchFilterOptions(ajaxUrl: string): Promise<FilterOptions> {
 				data?: {
 					liked_by?: Array<FilterOption>;
 					marked?: Array<FilterOption>;
+					marked_by?: Array<FilterOption>;
 					persons?: Array<FilterOption>;
 					tags?: Array<FilterOption>;
 					places?: Array<FilterOption>;
@@ -102,6 +105,7 @@ async function fetchFilterOptions(ajaxUrl: string): Promise<FilterOptions> {
 			return {
 				liked_by: data.data?.liked_by ?? [],
 				marked: data.data?.marked ?? [],
+				marked_by: data.data?.marked_by ?? [],
 				person: data.data?.persons ?? [],
 				tag: data.data?.tags ?? [],
 				place: data.data?.places ?? [],
@@ -110,6 +114,7 @@ async function fetchFilterOptions(ajaxUrl: string): Promise<FilterOptions> {
 		.catch(() => ({
 			liked_by: [],
 			marked: [],
+			marked_by: [],
 			person: [],
 			tag: [],
 			place: [],
@@ -999,6 +1004,7 @@ function savedFilterControls(
 // found and a button to clear the filter.
 export interface FilterBarOptions {
 	ajaxUrl: string;
+	canFilterVoters: boolean;
 	conditions: Array<FilterCondition>;
 	total: number | null;
 	scope: FilterScope;
@@ -1025,7 +1031,9 @@ export function buildFilterBar(barOptions: FilterBarOptions): HTMLElement {
 	);
 	const kindSelect = select('avpvh-filter-select', [
 		['', 'Filteren op…'],
-		...KINDS,
+		...KINDS.filter(
+			([kind]) => kind !== 'marked_by' || barOptions.canFilterVoters
+		),
 	]);
 	const valueSelect = select('avpvh-filter-select', []);
 	valueSelect.hidden = true;

@@ -185,6 +185,7 @@ final class Shortcode implements Gallery_Component {
 				'branded_assets'       => $branded_assets ? 'true' : 'false',
 				'breadcrumbs_top'      => esc_html__( 'Gallery', 'avpvh-gallery' ),
 				'can_exclude_photos'   => $may_curate,
+				'can_filter_voters'    => $may_curate,
 				'can_remove_tags'      => $may_curate,
 				'empty_gallery'        => esc_html__( 'The gallery is empty.', 'avpvh-gallery' ),
 				'error_header'         => esc_html__(

@@ -43,10 +43,12 @@ final class Photo_Filter implements Gallery_Component {
 	 */
 	// phpcs:ignore SlevomatCodingStandard.Classes.DisallowMultiConstantDefinition.DisallowedMultiConstantDefinition -- PHPCSUtils false positive on a multi-line array value.
 	private const SUBQUERIES = array(
-		'liked_by' => "SELECT image_id FROM {prefix}agallery_photo_reactions WHERE emoji = 'like' AND user_id = %d",
-		'person'   => "SELECT image_id FROM {prefix}agallery_photo_tags WHERE category = 'personen' AND tag_key = %s",
-		'place'    => 'SELECT image_id FROM {prefix}agallery_photo_places WHERE place = %s',
-		'tag'      => "SELECT image_id FROM {prefix}agallery_photo_tags WHERE category = 'subject' AND tag_key = %s",
+		'liked_by'  => "SELECT image_id FROM {prefix}agallery_photo_reactions WHERE emoji = 'like' AND user_id = %d",
+		'marked_by' => "SELECT image_id FROM {prefix}agallery_photo_marks
+		                WHERE circle = 'votes' AND level > 0 AND owner = %d",
+		'person'    => "SELECT image_id FROM {prefix}agallery_photo_tags WHERE category = 'personen' AND tag_key = %s",
+		'place'     => 'SELECT image_id FROM {prefix}agallery_photo_places WHERE place = %s',
+		'tag'       => "SELECT image_id FROM {prefix}agallery_photo_tags WHERE category = 'subject' AND tag_key = %s",
 	);
 
 	/**
@@ -103,8 +105,9 @@ final class Photo_Filter implements Gallery_Component {
 	 * `more`) plus the total number of matches.
 	 *
 	 * Query: hash (the gallery), page, and conditions — a JSON list of
-	 * {kind, value, op}: kind is liked_by (user ID), person (person tag
-	 * key), tag (subject tag slug) or place; op is "and" (the photo must
+	 * {kind, value, op}: kind is liked_by or marked_by (user ID), marked
+	 * (minimum stars), person (person tag key), tag (subject tag) or place;
+	 * op is "and" (the photo must
 	 * match), "or" (it must match at least one of the "or" conditions) or
 	 * "not" (it must not match). At least one and/or condition is needed.
 	 * Optional folder: only photos in that folder or below it.
@@ -118,9 +121,7 @@ final class Photo_Filter implements Gallery_Component {
 		$page = max( 1, intval( $_GET['page'] ?? 1 ) );
 
 		// Only "not" conditions would mean "every photo except…": not offered.
-		$operators = array_column( $conditions, 'op' );
-
-		if ( array() === array_intersect( array( 'and', 'or' ), $operators ) ) {
+		if ( array() === array_intersect( array( 'and', 'or' ), array_column( $conditions, 'op' ) ) ) {
 			wp_send_json(
 				array(
 					'images' => array(),
@@ -222,7 +223,7 @@ final class Photo_Filter implements Gallery_Component {
 		return array(
 			'kind'  => $kind,
 			'op'    => $operator,
-			'value' => 'liked_by' === $kind ? (int) $value : $value,
+			'value' => in_array( $kind, array( 'liked_by', 'marked_by' ), true ) ? (int) $value : $value,
 		);
 	}
 
@@ -266,8 +267,8 @@ final class Photo_Filter implements Gallery_Component {
 	}
 
 	/**
-	 * Whether the viewer may filter on this: likes only of people whose likes
-	 * they may see; marks by a minimum number of stars.
+	 * Likes follow like visibility; filtering by voter is curator-only.
+	 * A star total or voter ID must be positive.
 	 *
 	 * @param string $kind  Condition kind.
 	 * @param string $value Condition value.
@@ -275,11 +276,11 @@ final class Photo_Filter implements Gallery_Component {
 	 * @return bool
 	 */
 	private static function viewer_may_use( $kind, $value ) {
-		if ( 'liked_by' === $kind ) {
-			return Like_Visibility::can_see( (int) $value );
-		}
-
-		return 'marked' !== $kind || 0 < (int) $value;
+		return match ( $kind ) {
+			'liked_by' => Like_Visibility::can_see( (int) $value ),
+			'marked_by' => ctype_digit( $value ) && 0 < (int) $value && Exclusion_Permission::check(),
+			default => 'marked' !== $kind || 0 < (int) $value,
+		};
 	}
 
 	/**

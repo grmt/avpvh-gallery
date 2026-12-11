@@ -26,11 +26,12 @@ final class Photo_Filter_Options {
 	 */
 	public static function all() {
 		return array(
-			'liked_by' => self::likers(),
-			'marked'   => self::marks(),
-			'persons'  => self::tagged_persons(),
-			'places'   => self::places(),
-			'tags'     => self::used_tags(),
+			'liked_by'  => self::likers(),
+			'marked'    => self::marks(),
+			'marked_by' => self::voters(),
+			'persons'   => self::tagged_persons(),
+			'places'    => self::places(),
+			'tags'      => self::used_tags(),
 		);
 	}
 
@@ -105,6 +106,41 @@ final class Photo_Filter_Options {
 		}
 
 		return $options;
+	}
+
+	/**
+	 * People who gave stars, with their number of photos (not stars).
+	 * Only administrators and the book/archive group may filter by voter.
+	 *
+	 * @return array<array{value: string, label: string, count: int}>
+	 */
+	private static function voters() {
+		if ( ! Exclusion_Permission::check() ) {
+			return array();
+		}
+
+		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table, fixed name; the circle is prepared.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT owner, COUNT(DISTINCT image_id) AS n FROM {$wpdb->prefix}agallery_photo_marks
+				 WHERE circle = %s AND level > 0 GROUP BY owner ORDER BY n DESC, owner",
+				Photo_Marks::CIRCLE
+			)
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$names = Tag_Log::user_names( array_map( 'intval', array_column( $rows, 'owner' ) ) );
+
+		return array_map(
+			static function ( $row ) use ( $names ) {
+				return array(
+					'count' => (int) $row->n,
+					'label' => $names[ (int) $row->owner ] ?? '',
+					'value' => (string) $row->owner,
+				);
+			},
+			$rows
+		);
 	}
 
 	/**

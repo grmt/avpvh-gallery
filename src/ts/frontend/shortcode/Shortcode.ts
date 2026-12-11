@@ -5647,6 +5647,8 @@ export class Shortcode {
 		}
 		const bar = buildFilterBar({
 			ajaxUrl: avpvhShortcodeLocalize.ajax_url,
+			canFilterVoters:
+				avpvhShortcodeLocalize.can_filter_voters === 'true',
 			conditions: this.filter ?? this.draftConditions,
 			total: this.filterTotal,
 			scope: {

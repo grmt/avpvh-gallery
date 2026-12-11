@@ -26,6 +26,7 @@ declare const avpvhShortcodeLocalize: {
 	exif_inspector_url: string;
 	exif_orientation_url: string;
 	can_exclude_photos: string;
+	can_filter_voters: string;
 	can_remove_tags: string;
 	can_caption: string;
 	google: string;
@@ -33,7 +34,13 @@ declare const avpvhShortcodeLocalize: {
 	can_share: string;
 	saved_filter: {
 		conditions: Array<{
-			kind: 'liked_by' | 'marked' | 'person' | 'place' | 'tag';
+			kind:
+				| 'liked_by'
+				| 'marked'
+				| 'marked_by'
+				| 'person'
+				| 'place'
+				| 'tag';
 			value: string;
 			op: 'and' | 'not' | 'or';
 			label: string;
@@ -46,7 +53,13 @@ declare const avpvhShortcodeLocalize: {
 		id: string;
 		name: string;
 		conditions: Array<{
-			kind: 'liked_by' | 'marked' | 'person' | 'place' | 'tag';
+			kind:
+				| 'liked_by'
+				| 'marked'
+				| 'marked_by'
+				| 'person'
+				| 'place'
+				| 'tag';
 			value: string;
 			op: 'and' | 'not' | 'or';
 			label: string;
@@ -66,7 +79,13 @@ declare const avpvhShortcodeLocalize: {
 		id: string;
 		name: string;
 		conditions: Array<{
-			kind: 'liked_by' | 'marked' | 'person' | 'place' | 'tag';
+			kind:
+				| 'liked_by'
+				| 'marked'
+				| 'marked_by'
+				| 'person'
+				| 'place'
+				| 'tag';
 			value: string;
 			op: 'and' | 'not' | 'or';
 			label: string;
