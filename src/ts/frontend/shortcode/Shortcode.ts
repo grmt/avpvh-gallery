@@ -43,6 +43,7 @@ import {
 import { enableMarking, showMarks } from './PhotoMarks';
 import { QueryParameter } from './QueryParameter';
 import { ShortcodeRegistry } from './ShortcodeRegistry';
+import { addSubjectTagSearch } from './SubjectTagSearch';
 
 function escapeHtml(unsafe: string): string {
 	return unsafe
@@ -1114,6 +1115,13 @@ export class Shortcode {
 					): void => {
 						details.open = openSections.has(key);
 						details.addEventListener('toggle', () => {
+							if (
+								details.closest(
+									'.avpvh-pswp-subject-searching'
+								) !== null
+							) {
+								return;
+							}
 							if (details.open) {
 								openSections.add(key);
 							} else {
@@ -1523,6 +1531,11 @@ export class Shortcode {
 							choices.forEach(([slug, label]) => {
 								const optionLabel =
 									document.createElement('label');
+								optionLabel.dataset['tagSearch'] = [
+									...group.path,
+									group.label,
+									label,
+								].join(' ');
 								const checkbox =
 									document.createElement('input');
 								checkbox.type = 'checkbox';
@@ -1793,6 +1806,7 @@ export class Shortcode {
 					placeFirst('Wie', personTagsSection);
 					placeFirst('Waar', placeBlock);
 					placeFirst('Wanneer', folderYear);
+					addSubjectTagSearch(subjectTagsList);
 					tagsPanel.appendChild(reactionsSection);
 					const commentsTop = document.createElement('details');
 					commentsTop.className =
@@ -5647,6 +5661,8 @@ export class Shortcode {
 		}
 		const bar = buildFilterBar({
 			ajaxUrl: avpvhShortcodeLocalize.ajax_url,
+			canFilterVoters:
+				avpvhShortcodeLocalize.can_filter_voters === 'true',
 			conditions: this.filter ?? this.draftConditions,
 			total: this.filterTotal,
 			scope: {
