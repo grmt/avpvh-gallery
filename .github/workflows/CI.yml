@@ -153,7 +153,7 @@ jobs:
       id-token: write
     strategy:
       matrix:
-        versions: [{php: "8.4", wordpress: "7.2", phpunit: "^9.6"}, {php: "8.5", wordpress: "latest", phpunit: "^9.6"}]
+        versions: [{php: "8.4", wordpress: "7.2", phpunit: "^9.6"}, {php: "8.5", wordpress: "latest", phpunit: "^9.6"}, {php: "8.6", wordpress: "latest", phpunit: "^9.6"}]
     services:
       mysql:
         image: mysql:5
@@ -259,7 +259,7 @@ jobs:
           retention-days: 1
 
   # Shared with the other own plugins: dependencies on the PHP floor, syntax on
-  # 8.4 and 8.5, PHPCompatibility and the WordPress.org Plugin Check.
+  # 8.4 and 8.6, PHPCompatibility and the WordPress.org Plugin Check.
   plugin-checks:
     name: "Shared"
     needs: build
