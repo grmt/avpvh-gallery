@@ -82,7 +82,7 @@ return array(
 			->depth( 0 )
 			->in( 'vendor' ),
 	),
-	'output-dir'              => 'dist/vendor',
+	'output-dir'              => dirname( __DIR__ ) . '/dist/vendor',
 	'patchers'                => array(
 		static function ( $file_path, $prefix, $contents ) {
 			$regex_prefix   = mb_ereg_replace( '\\\\', '\\\\\\\\', $prefix );
