@@ -3745,7 +3745,6 @@ export class Shortcode {
 		const ua = navigator.userAgent;
 		const isIOS = /iP(hone|ad|od)/.test(ua);
 		const isIPadOS =
-			// eslint-disable-next-line @typescript-eslint/no-deprecated -- no non-deprecated equivalent exists; userAgentData is unsupported in Safari
 			navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 		return (
 			(isIOS || isIPadOS) &&
