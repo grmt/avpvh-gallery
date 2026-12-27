@@ -43,7 +43,7 @@ export function addSubjectTagSearch(root: HTMLElement): void {
 			section.hidden =
 				searching &&
 				!labels.some(
-					(label) => !label.hidden && section.contains(label)
+					(label) => label.hidden === false && section.contains(label)
 				);
 			section.open = searching
 				? !section.hidden
@@ -52,7 +52,8 @@ export function addSubjectTagSearch(root: HTMLElement): void {
 		if (!searching) {
 			opened.clear();
 		}
-		empty.hidden = !searching || labels.some((label) => !label.hidden);
+		empty.hidden =
+			!searching || labels.some((label) => label.hidden === false);
 	});
 	input.addEventListener('keydown', (event) => {
 		if (input.value.trim() === '') {

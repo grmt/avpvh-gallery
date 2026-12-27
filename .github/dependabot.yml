@@ -35,9 +35,14 @@ updates:
       patterns: ["*"]
   # eslint-plugin-react 7.37.5 supports ESLint through 9 only.
   # Revisit when its peer dependency includes ESLint 10.
+  # typescript-eslint 8.77 supports TypeScript up to 6.0 (peer <6.1.0); the
+  # native TypeScript 7 has no JavaScript API it can use yet. Revisit when
+  # typescript-eslint's peer dependency includes 7.
   ignore:
     - dependency-name: eslint
       versions: ["10.x"]
+    - dependency-name: typescript
+      versions: [">=6.1.0"]
   schedule:
     interval: weekly
   assignees:
