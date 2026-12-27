@@ -53,7 +53,7 @@ jobs:
 
       - name: "Install NPM dependencies"
         # No install scripts: none is needed to build, lint or test (they
-        # download Chrome for puppeteer and native helpers for wp-env), and
+        # download native helpers for wp-env), and
         # a compromised package can't run code here.
         run: |
           npm ci --ignore-scripts
@@ -129,7 +129,7 @@ jobs:
 
       - name: "Install NPM dependencies"
         # No install scripts: none is needed to build, lint or test (they
-        # download Chrome for puppeteer and native helpers for wp-env), and
+        # download native helpers for wp-env), and
         # a compromised package can't run code here.
         run: |
           npm ci --ignore-scripts
@@ -211,7 +211,7 @@ jobs:
 
       - name: "Install NPM dependencies"
         # No install scripts: none is needed to build, lint or test (they
-        # download Chrome for puppeteer and native helpers for wp-env), and
+        # download native helpers for wp-env), and
         # a compromised package can't run code here.
         run: |
           npm ci --ignore-scripts
@@ -260,6 +260,51 @@ jobs:
 
   # Shared with the other own plugins: dependencies on the PHP floor, syntax on
   # 8.4 and 8.6, PHPCompatibility and the WordPress.org Plugin Check.
+  e2e:
+    name: "Browser tests"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Playwright tests of the front-end components (tests/e2e): each bundles
+    # a module from src/ts and drives it in Chromium with made-up data. No
+    # WordPress and no Google Drive, so no build artifact or wp-env needed.
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v7
+
+      - name: "Set up Node.js and npm"
+        uses: grmt/wp-plugin-ci/.github/actions/setup-node-npm@a992729bd480a40e656fe2a7dbb9d1f37e60cbd8
+
+      - name: "Cache NPM dependencies"
+        uses: actions/cache@v6
+        with:
+          path: "~/.npm"
+          key: npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('package.json') }}
+            npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-
+
+      - name: "Install NPM dependencies"
+        run: |
+          npm ci --ignore-scripts
+
+      # The locked Playwright from node_modules, not an on-demand npx download.
+      - name: "Install Chromium"
+        run: npx playwright install --with-deps chromium
+
+      - name: "Run browser tests"
+        run: npm run test:e2e
+
+      - name: "Upload report"
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: "playwright-report"
+          path: |
+            playwright-report/
+            test-results/e2e/
+          retention-days: 14
+          if-no-files-found: ignore
+
   plugin-checks:
     name: "Shared"
     needs: build
