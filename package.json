@@ -58,7 +58,8 @@
     "i18n:po": "msgmerge --update --backup=none --no-wrap src/languages/avpvh-gallery-nl_NL.po src/languages/avpvh-gallery.pot",
     "i18n:mo": "msgfmt --check -o src/languages/avpvh-gallery-nl_NL.mo src/languages/avpvh-gallery-nl_NL.po",
     "i18n": "run-s i18n:pot i18n:po i18n:mo",
-    "e2e": "playwright test -c tests/e2e/playwright.config.mjs"
+    "e2e": "playwright test -c tests/e2e/playwright.config.mjs",
+    "e2e:install-browser": "playwright install --with-deps chromium"
   },
   "engines": {
     "npm": "^11.0.0"

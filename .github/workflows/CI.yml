@@ -287,9 +287,10 @@ jobs:
         run: |
           npm ci --ignore-scripts
 
-      # The locked Playwright from node_modules, not an on-demand npx download.
+      # Through the locked Playwright in node_modules (an npm script, not
+      # npx, which could fetch a package on demand).
       - name: "Install Chromium"
-        run: npx playwright install --with-deps chromium
+        run: npm run e2e:install-browser
 
       - name: "Run browser tests"
         run: npm run e2e
