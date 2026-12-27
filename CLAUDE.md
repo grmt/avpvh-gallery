@@ -29,6 +29,7 @@ Common commands:
 - `npm run build` — full build into `dist/`. Required before `lint` (Phan reads `dist/vendor`) and before `test`.
 - `npm run lint` — runs PHPCS, PHPMD, PHPStan, Phan, ESLint, `tsc --noEmit`, Stylelint in parallel. Individual linters via `npm run lint:php:phpcs`, `lint:ts:typecheck`, etc.
 - `npm run test` — runs PHPUnit. Requires the WordPress test suite at `$WP_TESTS_DIR` (defaults to `/tmp/wordpress-tests-lib`); install via `./bin/install-wp-tests.sh <db-name> <db-user> <db-pass> [db-host] [wp-version]`.
+- `npm run e2e` — Playwright browser tests in [tests/e2e/](tests/e2e/). They need no WordPress, Drive or build: each test bundles one `src/ts` module with Vite (`tests/e2e/bundle.mjs`) and drives it in Chromium with made-up data. First time: `npx playwright install chromium`, or set `E2E_BROWSER_CHANNEL=chrome` to use the installed Google Chrome.
 - Single PHPUnit test: `vendor/bin/phpunit --filter <TestName>` (the `pretest`/`posttest` hooks around `npm run test:php:phpunit` rewrite the Composer autoloader — see "PHP-Scoper" below — so prefer running the binary directly when iterating on one test).
 
 CI (`.github/workflows/CI.yml`: build, lint, plugin check, PHPUnit) is the authoritative gate — a PR isn't ready to merge until it's green. Things that pass a quick local check but fail there:
