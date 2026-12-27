@@ -196,6 +196,6 @@ clover.xml
 # Local settings, e.g. deploy.local.env with the server login
 *.local.*
 
-# Playwright (npm run test:e2e)
+# Playwright (npm run e2e)
 /test-results/
 /playwright-report/

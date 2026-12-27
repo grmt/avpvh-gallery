@@ -292,7 +292,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: "Run browser tests"
-        run: npm run test:e2e
+        run: npm run e2e
 
       - name: "Upload report"
         if: ${{ !cancelled() }}

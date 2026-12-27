@@ -1,4 +1,4 @@
-// Browser tests for the gallery's front-end components (npm run test:e2e).
+// Browser tests for the gallery's front-end components (npm run e2e).
 // They need no WordPress and no Google Drive: each test bundles one TypeScript
 // module from src/ts with Vite (see bundle.mjs), loads it into a blank page
 // with made-up data and drives it in Chromium. E2E_BROWSER_CHANNEL=chrome uses
