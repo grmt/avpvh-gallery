@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d827da628537deb001ff1e42117176dd",
+    "content-hash": "ed18e84c9b811b89ccdda1b39592e452",
     "packages": [
         {
             "name": "firebase/php-jwt",
@@ -153,16 +153,16 @@
         },
         {
             "name": "google/apiclient-services",
-            "version": "v0.471.0",
+            "version": "v0.472.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-api-php-client-services.git",
-                "reference": "430401d7a3f54ca60b2e3708c5369d1688578ce2"
+                "reference": "2534b9789b755d54085e30e004526b2d36d32cc7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-api-php-client-services/zipball/430401d7a3f54ca60b2e3708c5369d1688578ce2",
-                "reference": "430401d7a3f54ca60b2e3708c5369d1688578ce2",
+                "url": "https://api.github.com/repos/googleapis/google-api-php-client-services/zipball/2534b9789b755d54085e30e004526b2d36d32cc7",
+                "reference": "2534b9789b755d54085e30e004526b2d36d32cc7",
                 "shasum": ""
             },
             "require": {
@@ -191,9 +191,9 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
-                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.471.0"
+                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.472.0"
             },
-            "time": "2026-12-19T01:20:23+00:00"
+            "time": "2026-12-24T01:08:16+00:00"
         },
         {
             "name": "google/auth",
