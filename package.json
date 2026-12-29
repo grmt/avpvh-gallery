@@ -72,7 +72,7 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@playwright/test": "^1.66.1",
     "@stylistic/stylelint-config": "^6.1.0",
-    "@stylistic/stylelint-plugin": "^6.1.0",
+    "@stylistic/stylelint-plugin": "^6.1.1",
     "@types/imagesloaded": "^4.1.7",
     "@types/jquery": "^4.0.1",
     "@types/react": "^18.0.0 <19",
@@ -91,7 +91,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "gulp": "^5.0.0",
     "gulp-clean-css": "^4.3.0",
     "gulp-rename": "^2.0.0",
@@ -99,16 +99,16 @@
     "gulp-shell": "^0.8.0",
     "jquery": "^4.1.0",
     "npm-run-all": "^4.1.5",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-no-unsupported-browser-features": "^8.1.2",
     "tinymce": "^8.12.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4"
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6"
   },
   "browserslist": [
     "extends @wordpress/browserslist-config"
